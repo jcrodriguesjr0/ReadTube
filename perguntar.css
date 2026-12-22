@@ -1,0 +1,96 @@
+/* Perguntar (e os outros painéis da coluna direita) com a cara da IDE.
+   Só aparência: quem pergunta, responde e fecha continua sendo o YouTube.
+   Nomes tirados do CSS do YouTube em 22/12/2026; se ele trocar algum, o painel volta ao visual original e segue funcionando */
+
+/* cabeçalho na mesma altura das abas */
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-title-header-renderer #header {
+  height: 35px; min-height: 0 !important; padding: 0 6px 0 16px !important; box-sizing: border-box; border-bottom: 1px solid var(--yl-linha) !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-title-header-renderer #title-container { margin: 0 8px 0 0 !important; padding: 0 !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-title-header-renderer #title-text {
+  font-size: 13px !important; font-weight: 600 !important; line-height: 34px !important; font-variation-settings: normal !important; color: var(--yl-tinta) !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-title-header-renderer :is(#subtitle, #contextual-info) { font-size: 12px !important; color: var(--yl-suave) !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-title-header-renderer #icon { display: none !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary :is(.ytPanelHeaderViewModelHost, .ytPanelHeaderViewModelTitleContainer) { background: transparent !important; color: var(--yl-tinta) !important; }
+
+/* o conteúdo ocupa o resto da altura, com o campo sempre embaixo */
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer[target-id="PAyouchat"] #content { height: auto !important; min-height: 0 !important; }
+
+/* resposta: texto corrido, sem balão nem ícone */
+html:not(.yl-off) #secondary :is(.ytwYouChatItemViewModelHost, .ytChatItemViewModelItemContent) {
+  background: none !important; color: var(--yl-tinta) !important; border-radius: 0 !important; padding: 0 16px !important; margin: 6px 0 !important;
+  font-size: 13.5px !important; line-height: 1.55 !important; }
+html:not(.yl-off) #secondary :is(.ytwYouChatItemViewModelHost, .ytChatItemViewModelItemContent) :is(.ytwMarkdownDivHost, p, li, strong, yt-attributed-string, .ytAttributedStringHost) {
+  font-size: 13.5px !important; line-height: 1.55 !important; }
+html:not(.yl-off) #secondary :is(.ytwYouChatItemViewModelIcon, .ytwYouChatItemViewModelIconVertical, .ytChatItemViewModelIcon) { display: none !important; }
+html:not(.yl-off) #secondary .ytwYouChatItemViewModelWelcomeMessage { padding: 0 !important; font-size: 13.5px !important; line-height: 1.55 !important; font-variation-settings: normal !important; }
+
+/* texto formatado: títulos, código, tabelas, links e tempos do vídeo */
+html:not(.yl-off) #secondary .ytwMarkdownDivHost :is(h1, h2, h3, h4, h1 strong, h2 strong, h3 strong, h4 strong) {
+  font-size: 13.5px !important; line-height: 1.55 !important; font-weight: 700 !important; font-variation-settings: normal !important; color: var(--yl-nome) !important; }
+html:not(.yl-off) #secondary .ytwMarkdownDivHost strong { font-weight: 600 !important; }
+html:not(.yl-off) #secondary .ytwMarkdownDivHost pre { padding: 8px 10px !important; background: var(--yl-editor) !important; border-radius: 4px !important; }
+html:not(.yl-off) ytd-app #secondary .ytwMarkdownDivHost :is(pre, code, pre *):not(.yl-linha, .yl-linha *) { font-family: var(--yl-mono) !important; font-size: 12.5px !important; }
+html:not(.yl-off) #secondary .ytwMarkdownDivHost :is(table, th, td, tr) { background: none !important; border-color: var(--yl-linha) !important; border-radius: 0 !important; }
+html:not(.yl-off) #secondary :is(.ytwYouChatItemViewModelHost, .ytChatItemViewModelItemContent) :is(a, .ytwMarkdownDivTimestamp) {
+  color: var(--yl-marca) !important; border: 0 !important; background: none !important; text-decoration: none !important; }
+html:not(.yl-off) #secondary :is(.ytwYouChatItemViewModelHost, .ytChatItemViewModelItemContent) :is(a, .ytwMarkdownDivTimestamp):hover { text-decoration: underline !important; }
+
+/* a sua pergunta */
+html:not(.yl-off) #secondary .ytChatUserTurnViewModelTextContainer {
+  margin: 10px 16px 10px 42px !important; padding: 7px 12px !important; max-width: none !important; min-width: 0 !important;
+  border: 0 !important; border-radius: 6px !important; background: var(--yl-sel) !important; color: var(--yl-tinta) !important; font-size: 13.5px !important; line-height: 1.5 !important; }
+
+/* sugestões: lista à esquerda, como os arquivos do explorador */
+html:not(.yl-off) #secondary .ytwYouChatChipsDataHost { align-items: stretch !important; padding: 6px 0; }
+html:not(.yl-off) #secondary .ytwYouChatChipsDataChipWrapper { justify-content: flex-start !important; max-width: none !important; }
+html:not(.yl-off) #secondary .ytSuggestedPromptViewModelHost { width: 100% !important; max-width: none !important; }
+html:not(.yl-off) #secondary :is(.ytwYouChatChipsDataChip, .ytSuggestedPromptViewModelPrompt, .ytSuggestionChipHost) {
+  display: flex !important; align-items: baseline !important; width: 100% !important; height: auto !important; min-height: 0 !important; box-sizing: border-box;
+  margin: 0 !important; padding: 4px 16px !important; border: 0 !important; border-radius: 0 !important; background: none !important;
+  color: var(--yl-tinta) !important; font-size: 13px !important; line-height: 1.5 !important; text-align: left !important; }
+html:not(.yl-off) #secondary :is(.ytwYouChatChipsDataChip, .ytSuggestedPromptViewModelPrompt, .ytSuggestionChipHost)::before { content: "›"; flex: none; width: 14px; color: var(--yl-suave); }
+html:not(.yl-off) #secondary :is(.ytwYouChatChipsDataChip, .ytSuggestedPromptViewModelPrompt, .ytSuggestionChipHost):hover { background: var(--yl-sel) !important; }
+html:not(.yl-off) #secondary .ytwYouChatChipsDataChip[data-disabled="true"] { color: var(--yl-suave) !important; }
+html:not(.yl-off) #secondary :is(.ytSuggestedPromptViewModelPromptText, .ytSuggestionChipHostSuggestionText) {
+  margin: 0 !important; color: inherit !important; font-size: 13px !important; font-weight: 400 !important; line-height: 1.5 !important; white-space: normal !important; max-height: none !important; -webkit-line-clamp: none !important; }
+html:not(.yl-off) #secondary :is(.ytSuggestedPromptViewModelLeadingAccessory, .ytSuggestedPromptViewModelHoverOverlay) { display: none !important; }
+
+/* campo de pergunta: igual ao da busca, só que alinhado à esquerda */
+html:not(.yl-off) #secondary .ytChatInputComposerViewModelHost { max-width: none !important; padding: 10px 16px 12px !important; }
+html:not(.yl-off) #secondary .chatInputViewModelChatInputWrapper { padding: 10px 16px 6px !important; box-shadow: none !important; }
+html:not(.yl-off) #secondary :is(.ytChatInputComposerViewModelInputBoxContainer, .chatInputViewModelChatInputForm) {
+  border: 1px solid var(--yl-linha) !important; border-radius: 6px !important; background: var(--yl-campo) !important; box-shadow: none !important; }
+html:not(.yl-off) #secondary :is(.ytChatInputComposerViewModelInputBoxContainer, .chatInputViewModelChatInputForm):focus-within { border-color: var(--yl-marca) !important; }
+html:not(.yl-off) #secondary .ytChatInputComposerViewModelInputBoxContainer { padding: 8px 6px 4px 12px !important; }
+html:not(.yl-off) #secondary .ytChatInputComposerViewModelControlsRow { min-height: 30px !important; margin-top: 2px !important; }
+html:not(.yl-off) #secondary :is(.ytChatInputComposerViewModelAnimationOverlayContainer, .ytChatInputComposerViewModelAnimationLayer) { display: none !important; }
+html:not(.yl-off) #secondary .chatInputViewModelChatInput { background: none !important; border-radius: 0 !important; padding: 8px 12px !important; }
+html:not(.yl-off) #secondary :is(.chatInputViewModelChatInput, .ytChatInputComposerViewModelInputFieldContainer, .ytChatInputComposerViewModelInputFieldContainer *) {
+  color: var(--yl-tinta) !important; font-size: 13.5px !important; line-height: 1.5 !important; }
+html:not(.yl-off) #secondary :is(.chatInputViewModelChatInput, .ytChatInputComposerViewModelInputFieldContainer textarea)::placeholder { color: var(--yl-suave) !important; }
+html:not(.yl-off) #secondary :is(.chatInputViewModelChatDisclaimer, .ytDisclaimerItemViewModelHost, .ytChatInputComposerViewModelFooterContainer) {
+  padding: 4px 16px 8px !important; color: var(--yl-suave) !important; font-size: 11px !important; line-height: 1.4 !important; text-align: left !important; }
+
+/* botões do painel: pequenos e retos (enviar, fechar, gostei, copiar) */
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer .ytSpecButtonShapeNextHost {
+  height: 28px !important; line-height: 28px !important; font-size: 12px !important; border-radius: 4px !important; background: none !important; color: var(--yl-suave) !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer .ytSpecButtonShapeNextHost:is(.ytSpecButtonShapeNextIconButton, .ytSpecButtonShapeNextOnlyIcon) {
+  width: 28px !important; padding: 0 !important; display: inline-flex !important; align-items: center; justify-content: center; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer .ytSpecButtonShapeNextHost:not(:disabled):hover { background: var(--yl-sel) !important; color: var(--yl-tinta) !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer .ytSpecButtonShapeNextHost :is(.ytSpecTouchFeedbackShapeHost, .ytSpecTouchFeedbackShapeFill, .ytSpecTouchFeedbackShapeStroke) { border-radius: 4px !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer .ytSpecButtonShapeNextHost :is(.ytSpecButtonShapeNextIcon, .ytSpecButtonShapeNextIcon *) { width: 18px !important; height: 18px !important; margin: 0 !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer :is(.ytChatInputComposerViewModelSubmitButtonWrapper, .chatInputViewModelChatInputForm) .ytSpecButtonShapeNextHost:not(:disabled) { color: var(--yl-marca) !important; }
+
+html:not(.yl-off) #secondary .ytResponseActionsViewModelHost { padding: 0 11px !important; font-size: 12px !important; color: var(--yl-suave) !important; }
+
+/* campo de busca dos outros painéis */
+html:not(.yl-off) ytd-watch-flexy #secondary .ytSearchInputViewModelHost { background: var(--yl-campo) !important; border: 1px solid var(--yl-linha); border-radius: 6px !important; }
+html:not(.yl-off) #secondary .ytChatInputComposerViewModelInputFieldContainer { overflow-x: hidden !important; }
+
+/* "pensando": só o texto */
+html:not(.yl-off) #secondary :is(.ytChatLoadingViewModelLoadingSvg, .ytChatLoadingViewModelDynamicTextAsset) { height: 18px !important; }
+html:not(.yl-off) #secondary .ytChatLoadingViewModelHost { padding: 0 16px; }
+html:not(.yl-off) #secondary .ytChatLoadingViewModelDynamicTextString { font-size: 13px !important; line-height: 1.5 !important; color: var(--yl-suave) !important; }
+
+/* barra de rolagem fina */
+html:not(.yl-off) ytd-watch-flexy #secondary, html:not(.yl-off) ytd-watch-flexy #secondary * { scrollbar-width: thin; scrollbar-color: var(--yl-num) transparent; }

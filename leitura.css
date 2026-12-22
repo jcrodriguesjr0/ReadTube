@@ -1,0 +1,37 @@
+/* imagens: thumbnails, avatares, banners, prévias */
+html:not(.yl-off) img,
+html:not(.yl-off) yt-image,
+html:not(.yl-off) yt-avatar-shape,
+html:not(.yl-off) ytd-thumbnail,
+html:not(.yl-off) yt-thumbnail-view-model,
+html:not(.yl-off) yt-collection-thumbnail-view-model,
+html:not(.yl-off) ytd-video-preview,
+html:not(.yl-off) ytd-moving-thumbnail-renderer,
+html:not(.yl-off) ytd-miniplayer { display: none !important; }
+
+/* player */
+html:not(.yl-off):not(.yl-ver) video,
+html:not(.yl-off):not(.yl-ver) #player,
+html:not(.yl-off):not(.yl-ver) #full-bleed-container { display: none !important; }
+
+/* fonte */
+html:not(.yl-off) ytd-app,
+html:not(.yl-off) ytd-app *:not(.yl-linha, .yl-linha *) { font-family: ui-sans-serif, "Segoe UI", sans-serif !important; }
+
+/* vídeo aberto: sem comentários e loja */
+html:not(.yl-off) ytd-merch-shelf-renderer,
+html:not(.yl-off) ytd-comments { display: none !important; }
+
+/* coluna da direita no vídeo: sem anúncios */
+html:not(.yl-off) ytd-watch-flexy #player-ads,
+html:not(.yl-off) ytd-watch-flexy ytd-ad-slot-renderer { display: none !important; }
+
+/* caixas vazias onde ficavam as thumbnails: some o quadro inteiro, fica só o texto */
+html:not(.yl-off) a:has(yt-thumbnail-view-model),
+html:not(.yl-off) a:has(yt-collection-thumbnail-view-model),
+html:not(.yl-off) a:has(> ytd-thumbnail),
+html:not(.yl-off) [class*="content-image"],
+html:not(.yl-off) [class*="ContentImage"],
+html:not(.yl-off) [class*="ThumbnailContainer"],
+html:not(.yl-off) [class*="thumbnail-container"],
+html:not(.yl-off) ytd-playlist-thumbnail { display: none !important; }

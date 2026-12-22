@@ -1,0 +1,96 @@
+/* cores da IDE */
+html:not(.yl-off) {
+  --yl-barra: #e4e8ed; --yl-lado: #f0f2f5; --yl-editor: #fff; --yl-linha: #d5dae1; --yl-tinta: #24292f;
+  --yl-suave: #5d6673; --yl-num: #98a1ad; --yl-sel: #dbe4ee; --yl-marca: #1f6fb2; --yl-status: #1f6fb2;
+  --yl-chave: #8a3ab9; --yl-nome: #1b5fa8; --yl-texto: #2f7a35; --yl-coment: #4b6e48; --yl-campo: #fff;
+  --yl-ui: "Segoe UI", sans-serif; --yl-mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+  --yl-esq: 338px; --yl-cima: 99px; --yl-baixo: 24px;
+  color-scheme: light; background: var(--yl-editor) !important; }
+html:not(.yl-off)[dark] {
+  --yl-barra: #1a1d23; --yl-lado: #1e2229; --yl-editor: #242931; --yl-linha: #333a45; --yl-tinta: #d5dae3;
+  --yl-suave: #8b95a5; --yl-num: #5c6675; --yl-sel: #303845; --yl-marca: #5aa9e6; --yl-status: #2b5f8a;
+  --yl-chave: #c792ea; --yl-nome: #82b8f0; --yl-texto: #a9d18e; --yl-coment: #8fae8b; --yl-campo: #1a1d23;
+  color-scheme: dark; }
+
+/* o YouTube passa a usar as cores da IDE */
+html:not(.yl-off), html:not(.yl-off) body, html:not(.yl-off) ytd-app {
+  --yt-spec-base-background: var(--yl-editor) !important;
+  --yt-spec-raised-background: var(--yl-lado) !important;
+  --yt-spec-menu-background: var(--yl-lado) !important;
+  --yt-spec-general-background-a: var(--yl-editor) !important;
+  --yt-spec-text-primary: var(--yl-tinta) !important;
+  --yt-spec-text-secondary: var(--yl-suave) !important; }
+html:not(.yl-off) body, html:not(.yl-off) ytd-app { background: var(--yl-editor) !important; }
+
+/* some a moldura do YouTube; o conteúdo entra na área do editor */
+html:not(.yl-off) #masthead-container,
+html:not(.yl-off) #frosted-glass,
+html:not(.yl-off) ytd-app #guide,
+html:not(.yl-off) ytd-mini-guide-renderer { display: none !important; }
+html:not(.yl-off) #page-manager.ytd-app {
+  margin: var(--yl-cima) 0 var(--yl-baixo) var(--yl-esq) !important; }
+html:not(.yl-off) #chips-wrapper { position: static !important; width: auto !important; }
+
+/* faixa vazia do banner dos canais, anúncios e caixas coloridas da busca */
+html:not(.yl-off) #page-header-banner,
+html:not(.yl-off) ytd-ad-slot-renderer,
+html:not(.yl-off) ytd-search ytd-expandable-metadata-renderer { display: none !important; }
+
+/* botões e filtros com as cores da IDE */
+html:not(.yl-off) .ytChipShapeChip { background: var(--yl-sel) !important; color: var(--yl-tinta) !important; border-radius: 4px !important; }
+html:not(.yl-off) .ytChipShapeActive { background: var(--yl-status) !important; color: #fff !important; }
+html:not(.yl-off) ytd-app .ytSpecButtonShapeNextFilled { background: var(--yl-status) !important; color: #fff !important; }
+
+/* moldura */
+html.yl-off #yl-ide { display: none; }
+#yl-ide { font: 13px/1.45 var(--yl-ui); color: var(--yl-tinta); }
+#yl-ide * { box-sizing: border-box; margin: 0; }
+#yl-ide > * { position: fixed; z-index: 2000; }
+#yl-ide a { color: inherit; text-decoration: none; }
+#yl-ide :focus-visible { outline: 1px solid var(--yl-marca); outline-offset: -1px; }
+
+#yl-topo { top: 0; left: 0; right: 0; height: 38px; background: var(--yl-barra); border-bottom: 1px solid var(--yl-linha);
+  display: grid; grid-template-columns: 1fr minmax(200px, 480px) 1fr; align-items: center; padding: 0 14px; }
+#yl-menu { display: flex; gap: 16px; color: var(--yl-suave); }
+#yl-busca { width: 100%; font: inherit; color: inherit; text-align: center; padding: 4px 10px;
+  border: 1px solid var(--yl-linha); border-radius: 6px; background: var(--yl-campo); }
+#yl-busca::placeholder { color: var(--yl-suave); }
+
+#yl-icones { top: 38px; bottom: 24px; left: 0; width: 48px; background: var(--yl-barra); border-right: 1px solid var(--yl-linha); }
+#yl-icones a { height: 48px; display: grid; place-items: center; color: var(--yl-suave); border-left: 2px solid transparent; }
+#yl-icones a:hover, #yl-icones a.ativo { color: var(--yl-tinta); }
+#yl-icones a.ativo { border-color: var(--yl-marca); }
+#yl-icones svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+#yl-lado { top: 38px; bottom: 24px; left: 48px; width: 290px; overflow: auto; padding: 10px 0;
+  background: var(--yl-lado); border-right: 1px solid var(--yl-linha); }
+#yl-lado h2 { font-size: 13px; font-weight: 600; padding: 0 14px 8px; }
+#yl-lado a { display: block; padding: 3px 14px; }
+#yl-lado a::before { content: "›"; display: inline-block; width: 14px; color: var(--yl-suave); }
+#yl-lado a:hover, #yl-lado a.ativo { background: var(--yl-sel); }
+
+#yl-abas { top: 38px; left: 338px; right: 0; height: 35px; display: flex;
+  background: var(--yl-lado); border-bottom: 1px solid var(--yl-linha); }
+#yl-abas > * { max-width: 340px; padding: 0 14px; line-height: 34px; color: var(--yl-suave);
+  border-right: 1px solid var(--yl-linha); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#yl-abas > .ativa { background: var(--yl-editor); color: var(--yl-tinta); box-shadow: inset 0 2px var(--yl-marca); margin-bottom: -1px; }
+#yl-abas > [hidden] { display: none; }
+#yl-caminho { top: 73px; left: 338px; right: 0; height: 26px; padding: 4px 20px; color: var(--yl-suave);
+  background: var(--yl-editor); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+#yl-status { left: 0; right: 0; bottom: 0; height: 24px; display: flex; align-items: center; gap: 20px; padding: 0 14px;
+  font-size: 12px; background: var(--yl-status); color: #fff; }
+#yl-tema { margin-left: auto; border: 0; padding: 0 6px; height: 100%; background: none; font: inherit; color: inherit; cursor: pointer; }
+#yl-tema:hover { background: rgba(255, 255, 255, .15); }
+
+/* janela estreita: some o explorador, ficam os ícones */
+@media (max-width: 1100px) {
+  html:not(.yl-off) { --yl-esq: 48px; }
+  #yl-lado { display: none; }
+  #yl-abas, #yl-caminho { left: 48px; }
+}
+
+/* vídeo em tela cheia: sem moldura */
+html:has(:fullscreen) #yl-ide, html:fullscreen #yl-ide { display: none; }
+html:not(.yl-off):has(:fullscreen) #page-manager.ytd-app,
+html:not(.yl-off):fullscreen #page-manager.ytd-app { margin: 0 !important; }

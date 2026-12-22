@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "ReadTube",
+  "version": "0.19",
+  "permissions": ["storage"],
+  "action": { "default_title": "ReadTube" },
+  "background": { "service_worker": "fundo.js" },
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*"],
+    "js": ["pagina.js", "ide.js", "listas.js", "arquivo.js"],
+    "css": ["leitura.css", "ide.css", "listas.css", "arquivo.css", "perguntar.css"],
+    "run_at": "document_start"
+  }]
+}

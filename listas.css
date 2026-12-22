@@ -1,0 +1,66 @@
+/* cada vídeo é uma linha de código numerada */
+html:not(.yl-off) ytd-browse, html:not(.yl-off) ytd-search { counter-reset: yl; }
+html.yl-off .yl-linha { display: none; }
+.yl-linha { display: block !important; position: relative; padding: 0 32px 0 64px; min-height: 1.72em;
+  font: 14.5px/1.72 var(--yl-mono) !important; color: var(--yl-tinta) !important; text-decoration: none !important; white-space: pre-wrap; }
+.yl-linha span { font: inherit !important; }
+.yl-linha::before { counter-increment: yl; content: counter(yl); position: absolute; left: 0; width: 42px; text-align: right; color: var(--yl-num); }
+a.yl-linha { padding-left: 82px; }
+a.yl-linha:hover { background: var(--yl-sel); }
+a.yl-linha:focus-visible { outline: 1px solid var(--yl-marca); outline-offset: -1px; }
+a.yl-linha:visited .yl-s { opacity: .65; }
+.yl-s { color: var(--yl-texto); } .yl-k { color: var(--yl-chave); } .yl-n { color: var(--yl-nome); } .yl-c { color: var(--yl-coment); }
+a.yl-linha .yl-c { color: var(--yl-suave); }
+
+/* o item original some quando a linha existe */
+html:not(.yl-off) :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer, ytd-playlist-renderer,
+  ytd-channel-renderer, yt-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytm-shorts-lockup-view-model):has(> .yl-linha) {
+  display: block !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html:not(.yl-off) :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer, ytd-playlist-renderer,
+  ytd-channel-renderer, yt-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytm-shorts-lockup-view-model) > .yl-linha ~ *,
+html:not(.yl-off) :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer, ytd-playlist-renderer,
+  ytd-channel-renderer, yt-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytm-shorts-lockup-view-model):has(> .yl-linha) > :not(.yl-linha) {
+  display: none !important; }
+
+/* explorador: os vídeos da lista como arquivos */
+#yl-ide [hidden] { display: none !important; }
+#yl-arquivos a { padding: 3px 14px 3px 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#yl-arquivos a::before { content: ""; width: 8px; height: 10px; margin-right: 8px; border: 1px solid var(--yl-nome); border-radius: 1px; }
+#yl-lado > a:has(+ #yl-arquivos)::before { transform: rotate(90deg); }
+
+/* desfaz grades, carrosséis e margens: tudo em uma coluna, encostado à esquerda */
+html:not(.yl-off) :is(ytd-browse, ytd-search) :is(#primary, #container.ytd-search, #contents, ytd-rich-grid-renderer, ytd-two-column-browse-results-renderer,
+  ytd-two-column-search-results-renderer, ytd-section-list-renderer, ytd-item-section-renderer, ytd-rich-section-renderer, ytd-rich-shelf-renderer,
+  ytd-shelf-renderer, grid-shelf-view-model, .ytGridShelfViewModelGridShelfRow, .ytGridShelfViewModelGridShelfItem) {
+  max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+html:not(.yl-off) :is(ytd-browse, ytd-search) :is(#contents, .ytGridShelfViewModelGridShelfRow, .ytGridShelfViewModelGridShelfItem, #dismissible.ytd-rich-shelf-renderer) {
+  display: block !important; width: 100% !important; }
+html:not(.yl-off) :is(ytd-browse, ytd-search) :is(#primary, ytd-two-column-search-results-renderer, ytd-rich-grid-renderer) { width: 100% !important; min-width: 0 !important; }
+html:not(.yl-off) ytd-browse[page-subtype="history"] #primary { width: auto !important; }
+html:not(.yl-off) yt-horizontal-list-renderer :is(#scroll-container, #items) { display: block !important; width: 100% !important; transform: none !important; margin: 0 !important; padding: 0 !important; }
+html:not(.yl-off) yt-horizontal-list-renderer :is(#left-arrow, #right-arrow),
+html:not(.yl-off) ytd-channel-video-player-renderer,
+html:not(.yl-off) ytd-recognition-shelf-renderer,
+html:not(.yl-off) :is(ytd-browse, ytd-search) .shelf-title-icon { display: none !important; }
+
+/* títulos de seção viram comentários */
+html:not(.yl-off) :is(ytd-browse, ytd-search) :is(ytd-shelf-renderer, ytd-reel-shelf-renderer, ytd-rich-shelf-renderer, ytd-item-section-header-renderer, grid-shelf-view-model, yt-section-header-view-model) :is(h2, #title.ytd-item-section-header-renderer) {
+  margin: 0 !important; padding: 10px 0 0 64px !important; font: 14.5px/1.72 var(--yl-mono) !important; color: var(--yl-coment) !important; }
+html:not(.yl-off) :is(ytd-browse, ytd-search) :is(ytd-shelf-renderer, ytd-reel-shelf-renderer, ytd-rich-shelf-renderer, ytd-item-section-header-renderer, grid-shelf-view-model, yt-section-header-view-model) :is(h2, #title.ytd-item-section-header-renderer) * {
+  font: inherit !important; color: inherit !important; }
+html:not(.yl-off) :is(ytd-browse, ytd-search) :is(ytd-shelf-renderer, ytd-reel-shelf-renderer, ytd-rich-shelf-renderer, ytd-item-section-header-renderer, grid-shelf-view-model, yt-section-header-view-model) :is(h2, #title.ytd-item-section-header-renderer)::before { content: "// "; }
+html:not(.yl-off) :is(ytd-browse, ytd-search) ytd-shelf-renderer #subtitle { display: none !important; }
+
+/* cabeçalho do canal: menor e rolando junto com a página */
+html:not(.yl-off) ytd-browse tp-yt-app-header { position: static !important; transform: none !important; margin: 0 !important; }
+html:not(.yl-off) ytd-browse tp-yt-app-header-layout > #wrapper > #contentContainer { padding-top: 0 !important; }
+html:not(.yl-off) ytd-browse #page-header { padding-top: 0 !important; }
+html:not(.yl-off) ytd-browse #page-header h1 { font-size: 20px !important; line-height: 1.4 !important; }
+
+/* enquanto a linha não é montada o item não aparece; se algo falhar, ele surge sozinho */
+@keyframes yl-surgir { from { opacity: 0; } to { opacity: 1; } }
+html:not(.yl-off) :is(ytd-browse, ytd-search) :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer,
+  ytd-playlist-renderer, ytd-channel-renderer, yt-lockup-view-model, ytm-shorts-lockup-view-model-v2):not(:has(.yl-linha)):not(.yl-linha ~ *) { animation: yl-surgir .1s 1.5s backwards; }
+.yl-cabeca { width: 100%; }
+html:not(.yl-off) ytd-browse #page-header :is(yt-content-metadata-view-model, yt-description-preview-view-model) span:not(a *) { color: var(--yl-suave) !important; }
+html:not(.yl-off) ytd-browse #page-header .ytIconWrapperHost { color: var(--yl-suave) !important; }

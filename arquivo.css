@@ -1,0 +1,59 @@
+/* o arquivo aberto ocupa a área do editor */
+#yl-caixa { counter-reset: yl; padding: 4px 0 80px; }
+html.yl-off #yl-caixa { display: none; }
+.yl-t { color: var(--yl-nome); font-weight: 700 !important; }
+#yl-caixa a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--yl-num); }
+#yl-caixa a:hover { color: var(--yl-marca); }
+
+html:not(.yl-off) ytd-watch-flexy #columns { display: block !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; }
+html:not(.yl-off) ytd-watch-flexy #primary { min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+html.yl-ver:not(.yl-off) ytd-watch-flexy #player { padding: 8px 20px; box-sizing: border-box; }
+
+/* título, canal e descrição do YouTube continuam na página, só que invisíveis: são a fonte do arquivo.
+   Não usar display: none, senão o YouTube recolhe os botões e o Perguntar some */
+html:not(.yl-off):not(.yl-original) ytd-watch-flexy ytd-watch-metadata {
+  position: absolute !important; width: 100%; height: 0 !important; margin: 0 !important; overflow: hidden !important; visibility: hidden !important; pointer-events: none; }
+html.yl-original:not(.yl-off) ytd-watch-flexy ytd-watch-metadata { margin: 0 !important; padding: 8px 20px; }
+
+/* recomendações: vão para o explorador */
+html:not(.yl-off) ytd-watch-flexy #related {
+  position: absolute !important; height: 0 !important; overflow: hidden !important; visibility: hidden !important; }
+
+/* coluna direita: painel fixo, como o chat de uma IDE */
+html:not(.yl-off) { --yl-dir: 0px; }
+html.yl-painel:not(.yl-off) { --yl-dir: 360px; }
+html:not(.yl-off) #page-manager.ytd-app { margin-right: var(--yl-dir) !important; }
+#yl-abas, #yl-caminho { right: var(--yl-dir); }
+html:not(.yl-off) ytd-watch-flexy #secondary {
+  position: fixed !important; top: 38px; right: 0; bottom: 24px; width: 360px !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important;
+  z-index: 1999; box-sizing: border-box; overflow: auto; background: var(--yl-lado); border-left: 1px solid var(--yl-linha); }
+html:not(.yl-off):not(.yl-painel) ytd-watch-flexy #secondary { visibility: hidden !important; pointer-events: none; }
+html:not(.yl-off) ytd-watch-flexy #secondary-inner { padding: 0 !important; margin: 0 !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer {
+  margin: 0 !important; border: 0 !important; border-radius: 0 !important; background: var(--yl-lado) !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] {
+  height: calc(100vh - 62px) !important; max-height: none !important; }
+
+/* botões da barra de abas */
+#yl-abas > #yl-acoes { display: flex; max-width: none; margin-left: auto; padding: 0; border: 0; flex: none; }
+#yl-acoes button { height: 34px; padding: 0 14px; border: 0; background: none; font: inherit; color: var(--yl-suave); cursor: pointer; }
+#yl-acoes button:hover { background: var(--yl-sel); color: var(--yl-tinta); }
+#yl-acoes #yl-ver { color: var(--yl-texto); }
+#yl-lingua { border: 0; padding: 0 6px; height: 100%; background: none; font: inherit; color: inherit; cursor: pointer; }
+#yl-lingua:disabled { cursor: default; }
+#yl-lingua:not(:disabled):hover { background: rgba(255, 255, 255, .15); }
+
+/* pasta "recomendados" no explorador */
+#yl-recomendados button { display: block; width: 100%; padding: 3px 14px; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+#yl-recomendados button::before { content: "›"; display: inline-block; width: 14px; color: var(--yl-suave); }
+#yl-recomendados button.aberta::before { transform: rotate(90deg); }
+#yl-recomendados button:hover { background: var(--yl-sel); }
+#yl-recomendados a { padding: 3px 14px 3px 34px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#yl-recomendados a::before { content: ""; width: 8px; height: 10px; margin-right: 8px; border: 1px solid var(--yl-nome); border-radius: 1px; }
+
+html:has(:fullscreen):not(.yl-off) ytd-watch-flexy #secondary { display: none !important; }
+
+/* sem brilho em volta do player, sem rolagem lateral */
+html:not(.yl-off) ytd-watch-flexy { background: var(--yl-editor) !important; overflow-x: clip; }
+html:not(.yl-off) ytd-watch-flexy #cinematics-container, html:not(.yl-off) ytd-watch-flexy #cinematics { display: none !important; }
+html:not(.yl-off) ytd-watch-flexy #secondary ytd-engagement-panel-section-list-renderer :is(#header, #content, #footer, ytd-engagement-panel-title-header-renderer) { background: transparent !important; }
