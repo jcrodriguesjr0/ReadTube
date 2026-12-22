@@ -23,7 +23,7 @@ A extensão não está na loja do Edge. Ela é carregada a partir da pasta:
 
 1. Baixe este repositório em **Code > Download ZIP** e extraia.
 2. Abra `edge://extensions` e ligue o **Modo de desenvolvedor**.
-3. Clique em **Carregar sem pacote** e escolha a pasta `extensao`.
+3. Clique em **Carregar sem pacote** e escolha a pasta `ReadTube`. (Caso não crie uma pasta na extração, mova-os para uma).
 4. Fixe o ReadTube na barra do navegador.
 
 Não apague nem mova a pasta depois: o Edge lê os arquivos dela.
