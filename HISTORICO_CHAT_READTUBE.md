@@ -1267,3 +1267,625 @@ html:not(.yl-off) ytd-watch-flexy #secondary, html:not(.yl-off) ytd-watch-flexy 
 - **Pronto e em uso:** a 0.18 foi testada e aprovada em 22/12/2026. A 0.19 é a 0.18 com o nome ReadTube; falta só recarregar a extensão em `edge://extensions` e conferir o nome.
 - **Backups:** `backup\extensao-0.14\`, `backup\extensao-0.16\`, `backup\extensao-0.17\` e `backup\extensao-0.19\`. Para voltar a uma delas, remover a extensão em `edge://extensions` e carregar a pasta do backup.
 - **Limites conhecidos e ideias:** os mesmos do Capítulo 1.
+
+---
+
+## Capítulo 3 — Atalho de teclado para abrir e fechar o vídeo (23/12/2026)
+
+### 3.1 — O que mudou
+
+| Versão | O que entrou |
+|---|---|
+| 0.20 | Atalho Alt+V para abrir e fechar o vídeo; se estiver em tela cheia, sai dela ao fechar |
+| 0.21 | Atalho trocado para **Ctrl+Espaço**; o Alt+V deixou de valer |
+
+| Decisão | Motivo |
+|---|---|
+| Ctrl com uma tecla da mão esquerda | Pedido do João, para usar com uma mão só |
+| Espaço, e não outra tecla próxima | As vizinhas já têm função no Edge ou ficam coladas em uma perigosa (Ctrl+W fecha a aba) |
+| Mesma ação do botão ▶ Ver o vídeo | Uma função só (`alternarVideo`): abre tocando, fecha pausando |
+
+O atalho só vale com um vídeo aberto e a extensão ligada. Funciona com o cursor na busca, no player ou no botão.
+
+**Cuidado ao mexer:** o espaço pausa o vídeo no YouTube e também aciona o botão que estiver em foco. Por isso a extensão bloqueia a tecla ao apertar e ao soltar.
+
+### 3.2 — Como foi testado
+
+- **Automático, no YouTube real, sem login:** abrir e fechar; cursor no botão, no player e na busca; tecla segurada; Ctrl+Alt+Espaço, Ctrl+Shift+Espaço e o Alt+V antigo (não fazem nada); lista de vídeos; extensão desligada.
+- **Tela cheia:** o navegador de teste não permite, então não entrou no teste automático.
+- **Pelo João:** 0.21 testada no Edge e aprovada em 23/12/2026.
+
+### 3.3 — Código
+
+No `manifest.json` só mudou a versão, de `0.19` para `0.21`. Os arquivos que não aparecem aqui continuam iguais aos dos capítulos anteriores. Nos arquivos está só o código, sem os cabeçalhos.
+
+#### `arquivo.js`
+
+Função `alternarVideo`, com uma linha nova (a da tela cheia):
+
+```js
+// Joao 23/12/2026
+//
+// Ao fechar o vídeo, sai também da tela cheia
+//
+function alternarVideo() {
+  liberado = !liberado;
+  raiz.classList.toggle('yl-ver', liberado);
+  scrollTo(0, 0);
+  window.dispatchEvent(new Event('resize'));   // o player recalcula o tamanho
+  const v = document.querySelector('#movie_player video') || document.querySelector('video');
+  if (v && liberado) { v.muted = false; delete v.dataset.ylCalado; v.play(); }
+  else if (v) v.pause();
+  if (!liberado && document.fullscreenElement) document.exitFullscreen();
+  atualizarIde();
+}
+//
+```
+
+Logo depois dela, o atalho:
+
+```js
+// Joao 23/12/2026
+//
+// Ctrl+Espaço abre e fecha o vídeo; o YouTube não recebe a tecla, nem ao soltar (o espaço pausa o vídeo)
+//
+let espacoPreso = false;
+window.addEventListener('keydown', e => {
+  if (!ligado || e.code !== 'Space' || !e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
+  if (location.pathname !== '/watch' || !document.getElementById('yl-ide')) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  espacoPreso = true;
+  if (!e.repeat) alternarVideo();
+}, true);
+window.addEventListener('keyup', e => {
+  if (e.code !== 'Space' || !espacoPreso) return;
+  espacoPreso = false;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+}, true);
+//
+```
+
+#### `ide.js`
+
+Em `montarIde()`, depois de `ver.id = 'yl-ver';`:
+
+```js
+  // Joao 23/12/2026
+  //
+  // Mostra o atalho ao passar o mouse no botão
+  //
+  ver.title = 'Ctrl+Espaço';
+  //
+```
+
+### Estado atual
+
+- **Pronto e em uso:** versão 0.21, testada e aprovada em 23/12/2026.
+- **Backups:** `backup\extensao-0.14\`, `0.16`, `0.17`, `0.19` e `0.21`. Para voltar a uma delas, remover a extensão em `edge://extensions` e carregar a pasta do backup.
+- **GitHub:** `README.md` criado e pasta `github\ReadTube\` pronta (extensão, histórico e README). O envio ainda não foi feito: o PC não tem Git nem GitHub CLI e depende do login do João.
+- **Limites conhecidos:** os mesmos dos capítulos anteriores.
+- **Em discussão, sem decisão:** segundo modo, com o YouTube normal e acesso à transcrição.
+
+---
+
+## Capítulo 4 — Dois modos, Leitura e Vídeo, e tempo clicável (23/12/2026)
+
+### 4.1 — O que mudou na 0.22
+
+| Parte | Como ficou |
+|---|---|
+| Ícone | O Edge abre com a extensão em OFF. Um clique liga em Leitura. Com ela ligada, o clique abre o menu Leitura / Vídeo / Desligar. No modo Vídeo o ícone mostra `VID` |
+| Modo Vídeo (novo) | YouTube normal, com o botão **Transcrição** ao lado de Curtir. Abre um painel acima das recomendações, com parágrafos, busca sem acento, copiar (título, link e texto) e o minuto de cada parágrafo |
+| Tempo clicável | Nos dois modos, o minuto do parágrafo leva o vídeo até aquele ponto |
+| Leitura | Escondida a faixa "Mais vídeos / Descrição / Comentários", que o YouTube mostra para parte dos usuários |
+
+| Decisão | Motivo |
+|---|---|
+| Painel aberto por botão (opção A), e não sempre aberto ou embaixo do vídeo | Só aparece quando pedido e permite ler e assistir juntos |
+| Ligar entra sempre em Leitura | Pedido do João: é o uso principal; o Vídeo é escolhido no menu |
+| Ler a transcrição pelo painel do próprio YouTube | O YouTube já tem o texto, escondido no fim da descrição; o código de leitura é o mesmo nos dois modos |
+
+### 4.2 — Como funciona por dentro
+
+- O navegador guarda `ligado` (sim ou não) e `modo` (`leitura` ou `video`). Na página, `ligado` só vale para Leitura; o Vídeo usa `modoVideo` e a classe `yl-video`. Assim, nada da Leitura roda no modo Vídeo.
+- O menu só existe com a extensão ligada (`setPopup`). Desligada, o clique no ícone chega ao `onClicked`, que liga.
+- Trocar de modo recarrega as abas do YouTube, como já era ao ligar e desligar.
+
+### 4.3 — Problemas encontrados e solução
+
+| Problema | Causa | Solução |
+|---|---|---|
+| Ir para um tempo durante um anúncio mexeria no anúncio | O anúncio usa o mesmo player | `irPara` espera o anúncio acabar |
+| Dois cliques em tempos diferentes durante o anúncio | Os dois ficavam esperando | Vale só o último clique |
+| O painel poderia abrir num lugar invisível | Janela estreita e algumas versões do YouTube escondem a coluna da direita | Nesse caso o painel vai para baixo do título |
+| O selo OFF podia demorar a aparecer | Só era posto ao instalar ou abrir o Edge | Também é posto sempre que a extensão acorda |
+
+### 4.4 — Como foi testado
+
+- **Automático, no YouTube real, sem login:** Leitura com tempos; tempo clicável com e sem anúncio (simulado); Vídeo com abrir, fechar, buscar, copiar, ir para um tempo e trocar de vídeo sem recarregar; coluna da direita escondida; extensão desligada.
+- **Extensão carregada num Edge separado:** ligar, menu, trocar de modo, desligar e religar (o clique no ícone foi simulado).
+- **Parágrafos:** 400 textos gerados, com a mesma quebra da 0.21 e o tempo certo em todos.
+- **Pelo João:** testada no Edge, com a conta dele, e aprovada em 23/12/2026.
+
+### 4.5 — Código
+
+Arquivos novos ou refeitos aparecem inteiros. Nos outros, só os trechos que mudaram, com o antigo comentado para registro; no arquivo está só o código novo.
+
+#### `manifest.json` (completo)
+
+```json
+{
+  "manifest_version": 3,
+  "name": "ReadTube",
+  "version": "0.22",
+  "permissions": ["storage"],
+  "action": { "default_title": "ReadTube" },
+  "background": { "service_worker": "fundo.js" },
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*"],
+    "js": ["pagina.js", "ide.js", "listas.js", "arquivo.js", "video.js"],
+    "css": ["leitura.css", "ide.css", "listas.css", "arquivo.css", "perguntar.css", "video.css"],
+    "run_at": "document_start"
+  }]
+}
+```
+
+#### `fundo.js` (refeito, completo; o antigo está no Capítulo 1)
+
+```js
+// desligada: o clique no ícone liga em Leitura. Ligada: o clique abre o menu (menu.html)
+async function mostrarEstado() {
+  const { ligado = false, modo = 'leitura' } = await chrome.storage.local.get(['ligado', 'modo']);
+  await chrome.action.setPopup({ popup: ligado ? 'menu.html' : '' });
+  await chrome.action.setBadgeText({ text: !ligado ? 'OFF' : modo === 'video' ? 'VID' : '' });
+}
+
+// padrão desligado: ao instalar, recarregar ou abrir o navegador
+async function desligar() {
+  await chrome.storage.local.set({ ligado: false });
+  await mostrarEstado();
+}
+chrome.runtime.onInstalled.addListener(desligar);
+chrome.runtime.onStartup.addListener(desligar);
+chrome.storage.onChanged.addListener(mostrarEstado);
+mostrarEstado();   // o selo certo sempre que o Edge acorda a extensão
+
+// só chega aqui sem menu, ou seja, com a extensão desligada
+chrome.action.onClicked.addListener(() => chrome.storage.local.set({ ligado: true, modo: 'leitura' }));
+```
+
+#### `menu.html` (novo)
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ReadTube</title>
+<style>
+:root { color-scheme: light dark; }
+body { width: 230px; margin: 0; padding: 6px; font: 13px/1.4 "Segoe UI", sans-serif; }
+button { display: block; width: 100%; padding: 8px 10px 8px 28px; border: 0; border-radius: 5px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; position: relative; }
+button:hover { background: rgba(128, 128, 128, .18); }
+button:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+button[aria-checked="true"]::before { content: "✓"; position: absolute; left: 10px; }
+small { display: block; font-size: 12px; opacity: .7; }
+hr { margin: 6px 0; border: 0; border-top: 1px solid rgba(128, 128, 128, .35); }
+</style>
+</head>
+<body>
+<div role="menu" aria-label="ReadTube">
+  <button role="menuitemradio" data-modo="leitura">Leitura<small>YouTube como texto</small></button>
+  <button role="menuitemradio" data-modo="video">Vídeo<small>YouTube normal, com a transcrição</small></button>
+  <hr>
+  <button role="menuitem" id="desligar">Desligar</button>
+</div>
+<script src="menu.js"></script>
+</body>
+</html>
+```
+
+#### `menu.js` (novo)
+
+```js
+// menu do ícone, com a extensão ligada: trocar de modo ou desligar
+const escolher = async novo => { await chrome.storage.local.set(novo); window.close(); };
+
+chrome.storage.local.get({ modo: 'leitura' }).then(({ modo }) => {
+  document.querySelectorAll('[data-modo]').forEach(b => {
+    b.setAttribute('aria-checked', b.dataset.modo === modo);
+    b.onclick = () => escolher({ modo: b.dataset.modo });
+  });
+});
+document.getElementById('desligar').onclick = () => escolher({ ligado: false });
+```
+
+#### `video.js` (novo)
+
+```js
+// modo Vídeo: YouTube normal, com um botão Transcrição que abre o texto num painel ao lado do vídeo
+let painelLido = null;   // { video, paragrafos } do vídeo aberto
+
+const videoAtual = () => new URLSearchParams(location.search).get('v');
+// troca letra por letra, para as posições continuarem valendo no texto original
+const semAcento = t => t.replace(/[À-ɏ]/g, c => c.normalize('NFD')[0]).toLowerCase();
+
+// ao lado de Curtir e Compartilhar, com a aparência dos botões do YouTube
+function porBotaoTranscricao() {
+  if (location.pathname !== '/watch' || document.getElementById('yl-transcrever')) return;
+  const acoes = document.querySelector('ytd-watch-flexy ytd-watch-metadata #actions-inner ytd-menu-renderer');
+  if (!acoes) return;
+  const b = novo('button', 'Transcrição');
+  b.id = 'yl-transcrever';
+  b.className = 'ytSpecButtonShapeNextHost ytSpecButtonShapeNextTonal ytSpecButtonShapeNextMono ytSpecButtonShapeNextSizeM';
+  b.setAttribute('aria-expanded', Boolean(document.getElementById('yl-painel-texto')));
+  b.onclick = alternarPainel;
+  acoes.prepend(b);
+}
+
+function fecharPainel() {
+  document.getElementById('yl-painel-texto')?.remove();
+  document.getElementById('yl-transcrever')?.setAttribute('aria-expanded', false);
+}
+
+function montarPainel() {
+  const copiar = novo('button', 'Copiar');
+  copiar.id = 'yl-copiar';
+  copiar.hidden = true;
+  copiar.onclick = async () => {
+    const titulo = limpar(document.querySelector('ytd-watch-flexy ytd-watch-metadata h1')?.textContent);
+    const texto = [titulo, 'https://www.youtube.com/watch?v=' + painelLido.video, ...painelLido.paragrafos.map(p => p.texto)].join('\n\n');
+    try { await navigator.clipboard.writeText(texto); copiar.textContent = 'Copiado'; }
+    catch { copiar.textContent = 'Não copiou'; }
+    setTimeout(() => { copiar.textContent = 'Copiar'; }, 2000);
+  };
+  const fechar = novo('button', '✕');
+  fechar.setAttribute('aria-label', 'Fechar a transcrição');
+  fechar.onclick = () => { fecharPainel(); document.getElementById('yl-transcrever')?.focus(); };
+
+  const busca = criar('input', 'yl-achar');
+  busca.type = 'search';
+  busca.placeholder = 'Buscar no texto';
+  busca.setAttribute('aria-label', 'Buscar no texto');
+  busca.hidden = true;
+  busca.oninput = () => mostrarParagrafos(busca.value);
+  busca.onkeydown = e => e.stopPropagation();   // não aciona atalhos do YouTube
+
+  const painel = criar('section', 'yl-painel-texto', criar('header', '', novo('h2', 'Transcrição'), copiar, fechar), busca, criar('div', 'yl-paragrafos'));
+  painel.setAttribute('aria-label', 'Transcrição');
+  // janela estreita e algumas versões do YouTube escondem a coluna da direita: aí o painel vai para baixo do título
+  const direita = document.querySelector('ytd-watch-flexy #secondary-inner');
+  if (direita?.offsetWidth && getComputedStyle(direita).visibility !== 'hidden') direita.prepend(painel);
+  else document.querySelector('ytd-watch-flexy ytd-watch-metadata').after(painel);
+  return painel;
+}
+
+// só os parágrafos que têm o termo, com ele marcado; sem termo, todos
+function mostrarParagrafos(termo = '') {
+  const lista = document.getElementById('yl-paragrafos');
+  if (!lista || !painelLido) return;
+  const alvo = semAcento(limpar(termo));
+  const linhas = painelLido.paragrafos.flatMap(p => {
+    const texto = novo('p', '');
+    const base = semAcento(p.texto);
+    let de = 0;
+    for (let i = alvo ? base.indexOf(alvo) : -1; i >= 0; i = base.indexOf(alvo, de)) {
+      texto.append(p.texto.slice(de, i), novo('mark', p.texto.slice(i, i + alvo.length)));
+      de = i + alvo.length;
+    }
+    if (alvo && !de) return [];
+    texto.append(p.texto.slice(de));
+    const tempo = novo('button', p.tempo);
+    tempo.title = 'Ir para este ponto do vídeo';
+    tempo.onclick = () => irPara(p.tempo);
+    return [criar('div', '', tempo, texto)];
+  });
+  lista.replaceChildren(...linhas.length ? linhas : [novo('p', 'Nenhum trecho com esse texto.')]);
+}
+
+async function alternarPainel() {
+  if (document.getElementById('yl-painel-texto')) { fecharPainel(); return; }
+  const video = videoAtual();
+  const painel = montarPainel();
+  document.getElementById('yl-transcrever').setAttribute('aria-expanded', true);
+  const lista = painel.querySelector('#yl-paragrafos');
+  if (painelLido?.video !== video) {
+    lista.replaceChildren(novo('p', 'Lendo a transcrição...'));
+    raiz.classList.add('yl-lendo');   // o painel do YouTube abre e fecha sem aparecer
+    const trechos = await lerTranscricao();
+    if (videoAtual() !== video) return;   // já trocou de vídeo
+    raiz.classList.remove('yl-lendo');
+    if (!trechos) { lista.replaceChildren(novo('p', 'Este vídeo não tem transcrição disponível.')); return; }
+    painelLido = { video, paragrafos: emParagrafos(trechos) };
+  }
+  painel.querySelector('#yl-copiar').hidden = painel.querySelector('#yl-achar').hidden = false;
+  mostrarParagrafos();
+}
+
+pronto.then(() => {
+  if (!modoVideo) return;
+  document.addEventListener('yt-navigate-finish', () => {
+    raiz.classList.remove('yl-lendo');
+    if (painelLido?.video !== videoAtual()) painelLido = null;
+    fecharPainel();
+  });
+  setInterval(porBotaoTranscricao, 500);   // o YouTube pode redesenhar a barra e tirar o botão
+});
+```
+
+#### `video.css` (novo)
+
+```css
+/* modo Vídeo: só o botão e o painel da transcrição; o resto é o YouTube como ele é */
+html.yl-video {
+  --yv-fundo: #fff; --yv-tinta: #0f0f0f; --yv-suave: #606060; --yv-linha: rgba(0, 0, 0, .12); --yv-toque: rgba(0, 0, 0, .06); --yv-marca: #065fd4; --yv-achado: #ffe58a; }
+html.yl-video[dark] {
+  --yv-fundo: #0f0f0f; --yv-tinta: #f1f1f1; --yv-suave: #aaa; --yv-linha: rgba(255, 255, 255, .2); --yv-toque: rgba(255, 255, 255, .1); --yv-marca: #3ea6ff; --yv-achado: #6b5a12; }
+
+#yl-transcrever { flex: none; margin-right: 8px; }
+
+/* enquanto lê, o painel do YouTube abre e fecha sem aparecer */
+html.yl-video.yl-lendo ytd-watch-flexy ytd-engagement-panel-section-list-renderer { position: absolute !important; opacity: 0 !important; pointer-events: none; }
+
+#yl-painel-texto { display: flex; flex-direction: column; max-height: min(600px, calc(100vh - 120px)); margin-bottom: 16px; box-sizing: border-box; overflow: hidden;
+  border: 1px solid var(--yv-linha); border-radius: 12px; background: var(--yv-fundo); color: var(--yv-tinta); font: 14px/1.55 Roboto, Arial, sans-serif; }
+#yl-painel-texto [hidden] { display: none; }
+#yl-painel-texto header { display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 16px; }
+#yl-painel-texto h2 { flex: 1; margin: 0; font-size: 16px; font-weight: 500; }
+#yl-painel-texto header button { min-width: 32px; height: 32px; padding: 0 10px; border: 0; border-radius: 16px; background: none; font: inherit; color: var(--yv-suave); cursor: pointer; }
+#yl-painel-texto header button:hover { background: var(--yv-toque); color: var(--yv-tinta); }
+#yl-achar { margin: 0 16px 8px; padding: 7px 12px; border: 1px solid var(--yv-linha); border-radius: 8px; background: none; font: inherit; color: inherit; }
+#yl-paragrafos { overflow-y: auto; padding: 4px 16px 16px; scrollbar-width: thin; }
+#yl-paragrafos > div { display: grid; grid-template-columns: 58px minmax(0, 1fr); margin-top: 10px; }
+#yl-paragrafos > div button { justify-self: start; align-self: start; padding: 0; border: 0; background: none; font: inherit; color: var(--yv-marca); cursor: pointer; }
+#yl-paragrafos > div button:hover { text-decoration: underline; }
+#yl-paragrafos p { margin: 0; overflow-wrap: anywhere; }
+#yl-paragrafos mark { background: var(--yv-achado); color: inherit; }
+#yl-painel-texto :focus-visible, #yl-transcrever:focus-visible { outline: 2px solid var(--yv-marca); outline-offset: 1px; }
+```
+
+#### `pagina.js` (trechos)
+
+```js
+// let ligado = true;
+// Joao 23/12/2026
+//
+// Separa o modo Leitura do modo Vídeo
+//
+let ligado = true;       // modo leitura ligado
+let modoVideo = false;   // YouTube normal, só com o botão Transcrição
+//
+```
+
+```js
+// const pronto = new Promise(ok => chrome.storage.local.get({ ligado: false }, r => {
+//   aplicarEstado(r.ligado);
+//   ok();
+// }));
+// Joao 23/12/2026
+//
+// Lê também o modo guardado
+//
+const pronto = new Promise(ok => chrome.storage.local.get({ ligado: false, modo: 'leitura' }, r => {
+  modoVideo = r.ligado && r.modo === 'video';
+  raiz.classList.toggle('yl-video', modoVideo);
+  aplicarEstado(r.ligado && !modoVideo);
+  ok();
+}));
+//
+```
+
+```js
+// chrome.storage.onChanged.addListener(m => { if (m.ligado) location.reload(); });
+// Joao 23/12/2026
+//
+// Recarrega também ao trocar de modo
+//
+chrome.storage.onChanged.addListener(m => { if (m.ligado || m.modo) location.reload(); });
+//
+```
+
+```js
+// async function lerTranscricao() {
+//   const botao = await esperar(() =>
+//     document.querySelector('ytd-video-description-transcript-section-renderer button'));
+//   if (!botao) return null;
+//   const altura = scrollY;
+//   botao.click();
+//   const video = new URLSearchParams(location.search).get('v');
+//   const trechos = await esperar(() => {
+//     const t = [...document.querySelectorAll(SEG)].map(e => e.textContent.trim()).filter(Boolean);
+//     // ignora o texto que sobrou de outro vídeo; reabrir o mesmo vídeo vale
+//     return t.length && (video === ultimoVideo || t.join(' ') !== ultimoTexto) ? t : null;
+//   });
+//   if (!trechos) return null;
+//   ultimoTexto = trechos.join(' ');
+//   ultimoVideo = video;
+//   document.querySelector(SEG)?.closest('ytd-engagement-panel-section-list-renderer')
+//     ?.querySelector('#visibility-button button')?.click();
+//   scrollTo(0, altura);   // abrir a transcrição rola a página
+//   return trechos;
+// }
+// Joao 23/12/2026
+//
+// Cada trecho da transcrição passa a trazer o tempo
+//
+const juntar = trechos => trechos.map(p => p.texto).join(' ');
+
+// cada trecho: { texto, tempo }, com o tempo como o YouTube mostra ("1:12")
+function lerTrecho(e) {
+  const caixa = e.closest('ytd-transcript-segment-renderer, transcript-segment-view-model');
+  const tempo = [...caixa?.querySelectorAll('.segment-timestamp, [class*="Timestamp"]') || []]
+    .map(t => limpar(t.textContent)).find(t => /^\d+(:\d\d)+$/.test(t)) || '';
+  return { texto: limpar(e.textContent), tempo };
+}
+
+async function lerTranscricao() {
+  const botao = await esperar(() =>
+    document.querySelector('ytd-video-description-transcript-section-renderer button'));
+  if (!botao) return null;
+  const altura = scrollY;
+  botao.click();
+  const video = new URLSearchParams(location.search).get('v');
+  const trechos = await esperar(() => {
+    const t = [...document.querySelectorAll(SEG)].map(lerTrecho).filter(p => p.texto);
+    // ignora o texto que sobrou de outro vídeo; reabrir o mesmo vídeo vale
+    return t.length && (video === ultimoVideo || juntar(t) !== ultimoTexto) ? t : null;
+  });
+  if (!trechos) return null;
+  ultimoTexto = juntar(trechos);
+  ultimoVideo = video;
+  document.querySelector(SEG)?.closest('ytd-engagement-panel-section-list-renderer')
+    ?.querySelector('#visibility-button button')?.click();
+  scrollTo(0, altura);   // abrir a transcrição rola a página
+  return trechos;
+}
+//
+```
+
+```js
+// function emParagrafos(trechos) {
+//   const paragrafos = [];
+//   let resto = limpar(trechos.join(' '));
+//   while (resto.length > 900) {
+//     const frase = resto.slice(400, 900).search(/[.!?…]\s/);
+//     const corte = frase >= 0 ? 401 + frase : resto.lastIndexOf(' ', 700);
+//     paragrafos.push(resto.slice(0, corte).trim());
+//     resto = resto.slice(corte).trim();
+//   }
+//   if (resto) paragrafos.push(resto);
+//   return paragrafos;
+// }
+// Joao 23/12/2026
+//
+// Mesma quebra de antes, com o tempo em que cada parágrafo começa
+//
+function emParagrafos(trechos) {
+  const paragrafos = [];
+  const tudo = juntar(trechos);
+  let i = 0, fimDoTrecho = trechos[0].texto.length;
+  // o tempo do parágrafo é o do trecho em que ele começa
+  const guardar = (de, ate) => {
+    while (fimDoTrecho <= de && i < trechos.length - 1) fimDoTrecho += 1 + trechos[++i].texto.length;
+    paragrafos.push({ texto: tudo.slice(de, ate).trim(), tempo: trechos[i].tempo });
+  };
+  let de = 0;
+  while (tudo.length - de > 900) {
+    const frase = tudo.slice(de + 400, de + 900).search(/[.!?…]\s/);
+    const espaco = tudo.lastIndexOf(' ', de + 700);
+    const corte = frase >= 0 ? de + 401 + frase : espaco > de ? espaco : de + 700;
+    guardar(de, corte);
+    de = corte + (tudo[corte] === ' ' ? 1 : 0);
+  }
+  if (de < tudo.length) guardar(de, tudo.length);
+  return paragrafos;
+}
+//
+```
+
+```js
+// Joao 23/12/2026
+//
+// Leva o vídeo até o tempo clicado
+//
+const emSegundos = tempo => tempo.split(':').reduce((s, n) => s * 60 + Number(n), 0);
+
+// leva o vídeo até um tempo; se houver anúncio, espera ele acabar
+let ultimaIda = 0;
+async function irPara(tempo) {
+  const endereco = location.search;
+  const ida = ++ultimaIda;   // com dois cliques, vale o último
+  const desistir = () => ida !== ultimaIda || location.search !== endereco;
+  const v = await esperar(() => {
+    const x = document.querySelector('#movie_player:not(.ad-showing) video');
+    return desistir() || (x?.readyState ? x : null);
+  }, 90000);
+  if (desistir() || !v) return;
+  v.currentTime = emSegundos(tempo);
+  v.play();
+}
+
+// leva o vídeo até um tempo; se houver anúncio, espera ele acabar
+let ultimaIda = 0;
+async function irPara(tempo) {
+  const endereco = location.search;
+  const ida = ++ultimaIda;   // com dois cliques, vale o último
+  const desistir = () => ida !== ultimaIda || location.search !== endereco;
+  const v = await esperar(() => {
+    const x = document.querySelector('#movie_player:not(.ad-showing) video');
+    return desistir() || (x?.readyState ? x : null);
+  }, 90000);
+  if (desistir() || !v) return;
+  v.currentTime = emSegundos(tempo);
+  v.play();
+}
+//
+```
+
+#### `arquivo.js` (trechos, em `montarLinhas`)
+
+```js
+//   const bloco = (linhas, links) => {
+//     if (cod) L.push(linha(parte('yl-c', '/**')));
+//     linhas.forEach(t => L.push(linha(parte('yl-c', cod ? ' * ' : ''), ...(links ? comLinks(t, links, cod ? 'yl-c' : '') : [parte(cod ? 'yl-c' : '', t)]))));
+//     if (cod) L.push(linha(parte('yl-c', ' */')));
+//     L.push(vazia());
+//   };
+// Joao 23/12/2026
+//
+// Põe o tempo clicável no começo do parágrafo
+//
+  const tempoClicavel = tempo => {
+    const b = novo('button', tempo);
+    b.className = 'yl-tempo';
+    b.title = 'Ver o vídeo a partir daqui';
+    b.onclick = () => { if (!liberado) alternarVideo(); else scrollTo(0, 0); irPara(tempo); };
+    return b;
+  };
+  const bloco = (linhas, links, tempo) => {
+    if (cod) L.push(linha(parte('yl-c', '/**')));
+    if (tempo) {
+      // a primeira palavra da primeira linha é o tempo
+      const [primeira, ...outras] = linhas;
+      L.push(linha(parte('yl-c', cod ? ' * ' : ''), tempoClicavel(tempo), parte(cod ? 'yl-c' : '', primeira.slice(tempo.length))));
+      linhas = outras;
+    }
+    linhas.forEach(t => L.push(linha(parte('yl-c', cod ? ' * ' : ''), ...(links ? comLinks(t, links, cod ? 'yl-c' : '') : [parte(cod ? 'yl-c' : '', t)]))));
+    if (cod) L.push(linha(parte('yl-c', ' */')));
+    L.push(vazia());
+  };
+//
+```
+
+```js
+//   if (leitura?.estado === 'pronto') emParagrafos(leitura.trechos).forEach(p => bloco(quebrar(p, largura)));
+// Joao 23/12/2026
+//
+// Passa o tempo de cada parágrafo
+//
+  if (leitura?.estado === 'pronto') emParagrafos(leitura.trechos).forEach(p => bloco(quebrar(p.tempo + ' ' + p.texto, largura), null, p.tempo));
+//
+```
+
+#### `arquivo.css` (regras novas)
+
+```css
+/* Joao 23/12/2026: tempo clicável no começo do parágrafo */
+#yl-caixa .yl-tempo { padding: 0; border: 0; background: none; font: inherit; color: var(--yl-suave); cursor: pointer; }
+#yl-caixa .yl-tempo:hover { color: var(--yl-marca); text-decoration: underline; text-underline-offset: 3px; }
+#yl-caixa .yl-tempo:focus-visible { outline: 1px solid var(--yl-marca); }
+
+/* Joao 23/12/2026 */
+/* faixa "Mais vídeos / Descrição / Comentários", que o YouTube mostra para parte dos usuários */
+html:not(.yl-off) ytd-watch-flexy #fixed-side-menu { display: none !important; }
+```
+
+### Estado atual
+
+- **Pronto e em uso:** versão 0.22, testada e aprovada em 23/12/2026.
+- **Backups:** `backup\extensao-0.14\`, `0.16`, `0.17`, `0.19`, `0.21` e `0.22`. Para voltar a uma delas, remover a extensão em `edge://extensions` e carregar a pasta do backup.
+- **GitHub:** a pasta `github\ReadTube\` está com a 0.22, o README e este histórico. O envio é feito pelo João, pelo navegador.
+- **Limites conhecidos:** os mesmos dos capítulos anteriores; a tela de Shorts não tem o botão Transcrição.
+- **Ideias, sem decisão:** salvar a transcrição em `.md`; continuar de onde parou; tempo de leitura; tirar marcas como `[música]`; setas do teclado nas listas; "Não tenho interesse" nas listas da Leitura.

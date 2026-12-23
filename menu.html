@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>ReadTube</title>
+<style>
+:root { color-scheme: light dark; }
+body { width: 230px; margin: 0; padding: 6px; font: 13px/1.4 "Segoe UI", sans-serif; }
+button { display: block; width: 100%; padding: 8px 10px 8px 28px; border: 0; border-radius: 5px; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; position: relative; }
+button:hover { background: rgba(128, 128, 128, .18); }
+button:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+button[aria-checked="true"]::before { content: "✓"; position: absolute; left: 10px; }
+small { display: block; font-size: 12px; opacity: .7; }
+hr { margin: 6px 0; border: 0; border-top: 1px solid rgba(128, 128, 128, .35); }
+</style>
+</head>
+<body>
+<div role="menu" aria-label="ReadTube">
+  <button role="menuitemradio" data-modo="leitura">Leitura<small>YouTube como texto</small></button>
+  <button role="menuitemradio" data-modo="video">Vídeo<small>YouTube normal, com a transcrição</small></button>
+  <hr>
+  <button role="menuitem" id="desligar">Desligar</button>
+</div>
+<script src="menu.js"></script>
+</body>
+</html>

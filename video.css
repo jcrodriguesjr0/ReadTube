@@ -1,0 +1,26 @@
+/* modo Vídeo: só o botão e o painel da transcrição; o resto é o YouTube como ele é */
+html.yl-video {
+  --yv-fundo: #fff; --yv-tinta: #0f0f0f; --yv-suave: #606060; --yv-linha: rgba(0, 0, 0, .12); --yv-toque: rgba(0, 0, 0, .06); --yv-marca: #065fd4; --yv-achado: #ffe58a; }
+html.yl-video[dark] {
+  --yv-fundo: #0f0f0f; --yv-tinta: #f1f1f1; --yv-suave: #aaa; --yv-linha: rgba(255, 255, 255, .2); --yv-toque: rgba(255, 255, 255, .1); --yv-marca: #3ea6ff; --yv-achado: #6b5a12; }
+
+#yl-transcrever { flex: none; margin-right: 8px; }
+
+/* enquanto lê, o painel do YouTube abre e fecha sem aparecer */
+html.yl-video.yl-lendo ytd-watch-flexy ytd-engagement-panel-section-list-renderer { position: absolute !important; opacity: 0 !important; pointer-events: none; }
+
+#yl-painel-texto { display: flex; flex-direction: column; max-height: min(600px, calc(100vh - 120px)); margin-bottom: 16px; box-sizing: border-box; overflow: hidden;
+  border: 1px solid var(--yv-linha); border-radius: 12px; background: var(--yv-fundo); color: var(--yv-tinta); font: 14px/1.55 Roboto, Arial, sans-serif; }
+#yl-painel-texto [hidden] { display: none; }
+#yl-painel-texto header { display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 16px; }
+#yl-painel-texto h2 { flex: 1; margin: 0; font-size: 16px; font-weight: 500; }
+#yl-painel-texto header button { min-width: 32px; height: 32px; padding: 0 10px; border: 0; border-radius: 16px; background: none; font: inherit; color: var(--yv-suave); cursor: pointer; }
+#yl-painel-texto header button:hover { background: var(--yv-toque); color: var(--yv-tinta); }
+#yl-achar { margin: 0 16px 8px; padding: 7px 12px; border: 1px solid var(--yv-linha); border-radius: 8px; background: none; font: inherit; color: inherit; }
+#yl-paragrafos { overflow-y: auto; padding: 4px 16px 16px; scrollbar-width: thin; }
+#yl-paragrafos > div { display: grid; grid-template-columns: 58px minmax(0, 1fr); margin-top: 10px; }
+#yl-paragrafos > div button { justify-self: start; align-self: start; padding: 0; border: 0; background: none; font: inherit; color: var(--yv-marca); cursor: pointer; }
+#yl-paragrafos > div button:hover { text-decoration: underline; }
+#yl-paragrafos p { margin: 0; overflow-wrap: anywhere; }
+#yl-paragrafos mark { background: var(--yv-achado); color: inherit; }
+#yl-painel-texto :focus-visible, #yl-transcrever:focus-visible { outline: 2px solid var(--yv-marca); outline-offset: 1px; }

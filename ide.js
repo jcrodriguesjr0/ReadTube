@@ -81,6 +81,7 @@ function montarIde() {
   perguntar.onclick = abrirPerguntar;
   const ver = novo('button', '');
   ver.id = 'yl-ver';
+  ver.title = 'Ctrl+Espaço';
   ver.onclick = alternarVideo;
 
   raiz.append(criar('div', 'yl-ide',

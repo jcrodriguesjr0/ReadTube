@@ -4,6 +4,9 @@ html.yl-off #yl-caixa { display: none; }
 .yl-t { color: var(--yl-nome); font-weight: 700 !important; }
 #yl-caixa a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--yl-num); }
 #yl-caixa a:hover { color: var(--yl-marca); }
+#yl-caixa .yl-tempo { padding: 0; border: 0; background: none; font: inherit; color: var(--yl-suave); cursor: pointer; }
+#yl-caixa .yl-tempo:hover { color: var(--yl-marca); text-decoration: underline; text-underline-offset: 3px; }
+#yl-caixa .yl-tempo:focus-visible { outline: 1px solid var(--yl-marca); }
 
 html:not(.yl-off) ytd-watch-flexy #columns { display: block !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; }
 html:not(.yl-off) ytd-watch-flexy #primary { min-width: 0 !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
@@ -18,6 +21,9 @@ html.yl-original:not(.yl-off) ytd-watch-flexy ytd-watch-metadata { margin: 0 !im
 /* recomendações: vão para o explorador */
 html:not(.yl-off) ytd-watch-flexy #related {
   position: absolute !important; height: 0 !important; overflow: hidden !important; visibility: hidden !important; }
+
+/* faixa "Mais vídeos / Descrição / Comentários", que o YouTube mostra para parte dos usuários */
+html:not(.yl-off) ytd-watch-flexy #fixed-side-menu { display: none !important; }
 
 /* coluna direita: painel fixo, como o chat de uma IDE */
 html:not(.yl-off) { --yl-dir: 0px; }

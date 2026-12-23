@@ -79,14 +79,27 @@ function montarLinhas(d, max) {
   }
   L.push(vazia());
 
-  const bloco = (linhas, links) => {
+  const tempoClicavel = tempo => {
+    const b = novo('button', tempo);
+    b.className = 'yl-tempo';
+    b.title = 'Ver o vídeo a partir daqui';
+    b.onclick = () => { if (!liberado) alternarVideo(); else scrollTo(0, 0); irPara(tempo); };
+    return b;
+  };
+  const bloco = (linhas, links, tempo) => {
     if (cod) L.push(linha(parte('yl-c', '/**')));
+    if (tempo) {
+      // a primeira palavra da primeira linha é o tempo
+      const [primeira, ...outras] = linhas;
+      L.push(linha(parte('yl-c', cod ? ' * ' : ''), tempoClicavel(tempo), parte(cod ? 'yl-c' : '', primeira.slice(tempo.length))));
+      linhas = outras;
+    }
     linhas.forEach(t => L.push(linha(parte('yl-c', cod ? ' * ' : ''), ...(links ? comLinks(t, links, cod ? 'yl-c' : '') : [parte(cod ? 'yl-c' : '', t)]))));
     if (cod) L.push(linha(parte('yl-c', ' */')));
     L.push(vazia());
   };
   const largura = cod ? max - 3 : max;
-  if (leitura?.estado === 'pronto') emParagrafos(leitura.trechos).forEach(p => bloco(quebrar(p, largura)));
+  if (leitura?.estado === 'pronto') emParagrafos(leitura.trechos).forEach(p => bloco(quebrar(p.tempo + ' ' + p.texto, largura), null, p.tempo));
   else if (leitura?.estado === 'sem') bloco(quebrar('Este vídeo não tem transcrição disponível. Use ▶ Ver o vídeo, no alto, ou leia a descrição abaixo.', largura));
   else bloco(['Lendo a transcrição...']);
 
@@ -123,8 +136,26 @@ function alternarVideo() {
   const v = document.querySelector('#movie_player video') || document.querySelector('video');
   if (v && liberado) { v.muted = false; delete v.dataset.ylCalado; v.play(); }
   else if (v) v.pause();
+  if (!liberado && document.fullscreenElement) document.exitFullscreen();
   atualizarIde();
 }
+
+// Ctrl+Espaço abre e fecha o vídeo; o YouTube não recebe a tecla, nem ao soltar (o espaço pausa o vídeo)
+let espacoPreso = false;
+window.addEventListener('keydown', e => {
+  if (!ligado || e.code !== 'Space' || !e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return;
+  if (location.pathname !== '/watch' || !document.getElementById('yl-ide')) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  espacoPreso = true;
+  if (!e.repeat) alternarVideo();
+}, true);
+window.addEventListener('keyup', e => {
+  if (e.code !== 'Space' || !espacoPreso) return;
+  espacoPreso = false;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+}, true);
 
 // o botão da IDE aciona o Perguntar do YouTube; se ele não estiver à vista, mostra a barra original
 function abrirPerguntar() {
